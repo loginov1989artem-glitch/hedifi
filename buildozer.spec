@@ -8,3 +8,4 @@ version = 0.1
 requirements = python3,kivy
 orientation = portrait
 android.permissions = INTERNET
+android.build_tools_version = 34.0.0
