@@ -1,0 +1,43 @@
+name: Build HediFi APK (Direct)
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Android SDK Tools
+        run: |
+          sudo apt update
+          sudo apt install -y wget unzip
+          mkdir -p $HOME/android-sdk/cmdline-tools
+          cd $HOME/android-sdk/cmdline-tools
+          wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O cmdline-tools.zip
+          unzip cmdline-tools.zip -d latest
+          rm cmdline-tools.zip
+          export ANDROID_HOME=$HOME/android-sdk
+          export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | sdkmanager --licenses
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build APK
+        run: |
+          wget https://github.com/termux/termux-app/archive/refs/tags/v0.118.0.zip
+          unzip v0.118.0.zip
+          cd termux-app-0.118.0
+          echo "package com.hedifi.app;" > app/src/main/java/com/termux/app/HediFi.java
+          echo "public class HediFi {}" >> app/src/main/java/com/termux/app/HediFi.java
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: HediFi-APK
+          path: termux-app-0.118.0/app/build/outputs/apk/debug/*.apk
