@@ -17,7 +17,7 @@ jobs:
           
       - name: Build APK
         run: |
-          py2apk build main.py --name "HediFi" --package com.hedifi.app --mode webview
+          py2apk build main.py --name "HediFi" --package com.hedifi.app
           
       - name: Upload APK
         uses: actions/upload-artifact@v4
