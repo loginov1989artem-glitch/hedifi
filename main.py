@@ -1,4 +1,3 @@
-
 import flet as ft
 
 def main(page: ft.Page):
@@ -32,8 +31,8 @@ def main(page: ft.Page):
             result_text.value = f"Ищем: {query_input.value.strip()}..."
             page.update()
 
-    search_btn = ft.ElevatedButton(
-        "Играть",
+    search_btn = ft.Button(
+        content="Играть",
         on_click=search_click,
         bgcolor="#1db954",
         color=ft.Colors.WHITE,
