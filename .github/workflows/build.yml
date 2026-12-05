@@ -7,21 +7,39 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
+
     steps:
-      - name: Checkout code
+      - name: Скачивание кода
         uses: actions/checkout@v4
 
-      - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
+      - name: Настройка Python
+        uses: actions/setup-python@v5
         with:
-          buildozer_version: stable
-          command: buildozer android debug
+          python-version: '3.10'
 
-      - name: Upload APK
+      - name: Установка системных зависимостей
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3-pip build-essential git python3 python3-dev \
+            ffmpeg libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+            libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev zlib1g-dev \
+            libgstreamer1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good \
+            libffi-dev libssl-dev autoconf automake libtool pkg-config cmake \
+            openjdk-17-jdk unzip zip
+
+      - name: Установка Buildozer и Cython
+        run: |
+          pip install --upgrade pip
+          pip install buildozer cython==0.29.36
+
+      - name: Сборка APK
+        run: yes | buildozer android debug
+
+      - name: Загрузка готового APK
         uses: actions/upload-artifact@v4
         with:
           name: HediFi-debug
-          path: ${{ steps.buildozer.outputs.filename }}
+          path: bin/*.apk
           
