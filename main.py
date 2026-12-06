@@ -139,7 +139,7 @@ def main(page: ft.Page):
                                 height=92,
                                 border_radius=10,
                                 bgcolor="#232836",
-                                alignment=ft.alignment.center,
+                                alignment=ft.Alignment(0, 0),
                                 content=ft.Icon(
                                     ft.Icons.ALBUM_ROUNDED,
                                     size=36,
@@ -271,8 +271,8 @@ def main(page: ft.Page):
         padding=18,
         border_radius=18,
         gradient=ft.LinearGradient(
-            begin=ft.alignment.top_left,
-            end=ft.alignment.bottom_right,
+            begin=ft.Alignment(-1, -1),
+            end=ft.Alignment(1, 1),
             colors=["#1E3A5F", "#14213D", "#1DB954"],
         ),
         content=ft.Column(
@@ -364,4 +364,4 @@ def main(page: ft.Page):
 
 
 ft.run(main)
-    
+        
