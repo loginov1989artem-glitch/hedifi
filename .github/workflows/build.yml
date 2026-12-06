@@ -24,7 +24,7 @@ jobs:
           python-version: '3.11'
 
       - name: Установка Flet
-        run: pip install flet
+        run: pip install flet flet-audio yt-dlp
 
       - name: Сборка APK
         run: flet build apk --project hedifi --product "HediFi" --yes
