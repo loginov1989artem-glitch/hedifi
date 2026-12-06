@@ -9,6 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -29,6 +33,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Accept Android SDK licenses
+        run: |
+          mkdir -p "$ANDROID_SDK_ROOT/licenses"
+          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses || true
+
       - name: Build APK
         run: flet build apk --project hedifi --product "HediFi" --yes
 
@@ -37,5 +46,4 @@ jobs:
         with:
           name: hedifi-apk
           path: build/apk/*.apk
-
           
