@@ -9,10 +9,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    env:
-      ANDROID_HOME: /usr/local/lib/android/sdk
-      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -33,19 +29,27 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Accept Android SDK licenses
+      - name: Accept Android SDK licenses and build APK
         run: |
-          mkdir -p "$ANDROID_SDK_ROOT/licenses"
-          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses || true
-          if command -v flutter >/dev/null 2>&1; then
-            yes | flutter doctor --android-licenses || true
-          fi
-
-      - name: Build APK
-        run: |
+          set +e
           flet build apk --project hedifi --product "HediFi" --yes
-          if command -v flutter >/dev/null 2>&1; then
-            yes | flutter doctor --android-licenses || true
+          EXIT_CODE=$?
+          set -e
+
+          if [ $EXIT_CODE -ne 0 ]; then
+            echo "Trying to accept Android licenses using installed Flutter / SDK..."
+            FLUTTER_BIN=$(find / -name "flutter" -type f -executable 2>/dev/null | head -n 1)
+            SDKMANAGER_BIN=$(find / -name "sdkmanager" -type f -executable 2>/dev/null | head -n 1)
+            SDK_DIR=$(find / -maxdepth 4 -name "licenses" -type d 2>/dev/null | head -n 1 | xargs -r dirname)
+
+            if [ -n "$SDK_DIR" ] && [ -n "$SDKMANAGER_BIN" ]; then
+              yes | "$SDKMANAGER_BIN" --sdk_root="$SDK_DIR" --licenses >/dev/null 2>&1 || true
+            fi
+
+            if [ -n "$FLUTTER_BIN" ]; then
+              yes | "$FLUTTER_BIN" doctor --android-licenses || true
+            fi
+
             flet build apk --project hedifi --product "HediFi" --yes
           fi
 
