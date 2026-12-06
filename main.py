@@ -182,7 +182,7 @@ def main(page: ft.Page):
             for idx, track in fav_items:
                 favorites_column.controls.append(
                     ft.Container(
-                        padding=ft.padding.symmetric(horizontal=12, vertical=8),
+                        padding=ft.Padding(left=12, top=8, right=12, bottom=8),
                         border_radius=12,
                         bgcolor="#171A22",
                         on_click=lambda _, i=idx: select_track(i),
@@ -217,7 +217,7 @@ def main(page: ft.Page):
             is_fav = track["title"] in state["favorites"]
             tracks_column.controls.append(
                 ft.Container(
-                    padding=ft.padding.symmetric(horizontal=12, vertical=8),
+                    padding=ft.Padding(left=12, top=8, right=12, bottom=8),
                     border_radius=12,
                     bgcolor="#171A22",
                     on_click=lambda _, i=idx: select_track(i),
@@ -255,7 +255,7 @@ def main(page: ft.Page):
                 )
             )
 
-    status_badge.padding = ft.padding.symmetric(horizontal=10, vertical=5)
+    status_badge.padding = ft.Padding(left=10, top=5, right=10, bottom=5)
     status_badge.border_radius = 20
     status_badge.bgcolor = "#12291B"
     status_badge.content = ft.Text(
@@ -299,7 +299,7 @@ def main(page: ft.Page):
 
     body_scroll = ft.ListView(
         expand=True,
-        padding=ft.padding.only(left=16, right=16, top=16, bottom=24),
+        padding=ft.Padding(left=16, top=16, right=16, bottom=24),
         spacing=20,
         controls=[
             wave_banner,
@@ -328,9 +328,9 @@ def main(page: ft.Page):
     )
 
     mini_player = ft.Container(
-        padding=ft.padding.symmetric(horizontal=14, vertical=10),
+        padding=ft.Padding(left=14, top=10, right=14, bottom=10),
         bgcolor="#161922",
-        border=ft.border.only(top=ft.BorderSide(1, "#242938")),
+        border=ft.Border(top=ft.BorderSide(1, "#242938")),
         content=ft.Row(
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
             vertical_alignment=ft.CrossAxisAlignment.CENTER,
@@ -364,3 +364,4 @@ def main(page: ft.Page):
 
 
 ft.run(main)
+    
