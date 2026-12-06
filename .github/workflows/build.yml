@@ -30,13 +30,12 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build APK
-        run: |
-          yes | flutter doctor --android-licenses || true
-          flet build apk --project hedifi --product "HediFi" --yes
+        run: flet build apk --project hedifi --product "HediFi" --yes
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: hedifi-apk
           path: build/apk/*.apk
+
           
