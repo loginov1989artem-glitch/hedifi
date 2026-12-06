@@ -29,7 +29,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Accept Android SDK licenses and build APK
+      - name: Build APK
         run: |
           set +e
           flet build apk --project hedifi --product "HediFi" --yes
@@ -37,7 +37,7 @@ jobs:
           set -e
 
           if [ $EXIT_CODE -ne 0 ]; then
-            echo "Trying to accept Android licenses using installed Flutter / SDK..."
+            echo "Accepting Android SDK licenses..."
             FLUTTER_BIN=$(find / -name "flutter" -type f -executable 2>/dev/null | head -n 1)
             SDKMANAGER_BIN=$(find / -name "sdkmanager" -type f -executable 2>/dev/null | head -n 1)
             SDK_DIR=$(find / -maxdepth 4 -name "licenses" -type d 2>/dev/null | head -n 1 | xargs -r dirname)
@@ -47,9 +47,10 @@ jobs:
             fi
 
             if [ -n "$FLUTTER_BIN" ]; then
-              yes | "$FLUTTER_BIN" doctor --android-licenses || true
+              yes | "$FLUTTER_BIN" doctor --android-licenses >/dev/null 2>&1 || true
             fi
 
+            echo "Retrying APK build..."
             flet build apk --project hedifi --product "HediFi" --yes
           fi
 
